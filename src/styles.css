@@ -1,0 +1,3428 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Italianno&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+/* =========================================
+   01. ROOT & RESET
+========================================= */
+
+:root {
+  /* Walima colour palette */
+  --champagne-cream: #FCE9D6;
+  --dusty-rose: #D98291;
+  --vintage-rose: #A94F62;
+  --antique-gold: #C69A50;
+  --deep-burgundy: #713D42;
+  --ivory-white: #FFF9F1;
+
+  /* Semantic theme tokens */
+  --rose: var(--dusty-rose);
+  --rose-dark: var(--deep-burgundy);
+  --rose-light: #F1C8C8;
+  --blush: var(--champagne-cream);
+  --ivory: var(--ivory-white);
+  --cream: var(--champagne-cream);
+  --gold: var(--antique-gold);
+  --gold-light: #E6C58D;
+  --gold-dark: #A77B38;
+  --text: var(--deep-burgundy);
+  --muted: #987B75;
+  --dark: var(--deep-burgundy);
+  --white: #ffffff;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --display: 'Playfair Display', Georgia, serif;
+  --script: 'Italianno', cursive;
+  --sans: 'Montserrat', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--text);
+  font-family: var(--sans);
+  font-weight: 400;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body,
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--rose);
+  color: white;
+}
+
+/* =========================================
+   02. GLOBAL TYPOGRAPHY
+========================================= */
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+}
+
+.eyebrow,
+.card-eyebrow,
+.card-date-label,
+.card-venue-label {
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .24em;
+  line-height: 1.8;
+  color: var(--gold-dark);
+}
+
+.arabic {
+  font-family: 'Cormorant Garamond', serif;
+  direction: rtl;
+}
+
+.section-shell {
+  position: relative;
+  width: 100%;
+  padding: 100px 24px;
+  overflow: hidden;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 55px;
+}
+
+.section-heading h2,
+.countdown-section h2,
+.venue-card h2 {
+  font-family: var(--display);
+  font-size: clamp(36px, 6vw, 58px);
+  color: var(--rose-dark);
+  margin-top: 14px;
+  line-height: 1.2;
+}
+
+.section-heading h2 i,
+.countdown-section h2 i,
+.venue-card h2 i,
+.rsvp-frame h2 i {
+  font-family: var(--script);
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.section-intro {
+  max-width: 470px;
+  margin: 17px auto 0;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.ornament-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin: 20px auto;
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 18px;
+}
+
+.ornament-line span {
+  color: var(--rose);
+}
+
+/* =========================================
+   03. CINEMATIC OPENING SCREEN
+========================================= */
+
+.cinematic-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #583337;
+  isolation: isolate;
+}
+
+.curtain-still,
+.curtain-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.curtain-still {
+  z-index: 1;
+}
+
+.curtain-video {
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .5s ease;
+}
+
+.curtain-video.video-visible {
+  opacity: 1;
+}
+
+.gate-content {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  width: min(90%, 430px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  animation: gateContentIn 1.2s ease both;
+}
+
+.gate-top-ornament {
+  color: #f3d8a8;
+  font-size: 34px;
+  margin-bottom: 24px;
+  text-shadow: 0 0 20px rgba(255, 221, 160, .8);
+}
+
+.gate-subtitle {
+  color: #fff1df;
+  font-size: 9px;
+  letter-spacing: .28em;
+  margin-bottom: 30px;
+  text-shadow: 0 2px 10px #321719;
+}
+
+.luxury-open-button {
+  position: relative;
+  width: 205px;
+  height: 205px;
+  border-radius: 50%;
+  border: 1px solid #f2d8a5;
+  outline: 1px solid rgba(255, 225, 174, .6);
+  outline-offset: 7px;
+  background:
+    radial-gradient(circle at 35% 25%, #f8e6c6, #bd8957 48%, #75433e 100%);
+  color: #fff8e9;
+  box-shadow:
+    0 0 0 12px rgba(255, 225, 174, .08),
+    0 15px 55px rgba(35, 12, 15, .45),
+    inset 0 0 25px rgba(255, 245, 218, .3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  overflow: hidden;
+  transition: transform .35s ease, box-shadow .35s ease;
+  touch-action: manipulation;
+  animation: buttonBreathing 3s ease-in-out infinite;
+}
+
+.luxury-open-button:hover {
+  transform: scale(1.04);
+  box-shadow:
+    0 0 0 15px rgba(255, 225, 174, .1),
+    0 20px 65px rgba(35, 12, 15, .5),
+    inset 0 0 30px rgba(255, 245, 218, .4);
+}
+
+.luxury-open-button:active {
+  transform: scale(.94);
+}
+
+.open-button-glow {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(255, 244, 218, .6);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.open-button-icon {
+  font-size: 40px;
+  color: #fff2d4;
+  text-shadow: 0 0 15px #fff1c8;
+}
+
+.open-button-text {
+  font-family: var(--serif);
+  font-size: 19px;
+  letter-spacing: .2em;
+  font-weight: 600;
+}
+
+.open-button-small {
+  font-family: var(--sans);
+  font-size: 7px;
+  letter-spacing: .13em;
+  color: #fff0d5;
+}
+
+.gate-touch-note {
+  margin-top: 38px;
+  color: #fff0df;
+  font-size: 9px;
+  letter-spacing: .12em;
+  text-shadow: 0 2px 8px #321719;
+}
+
+.gate-touch-note span {
+  color: #f4d29b;
+  margin: 0 8px;
+}
+/* Compact Tap to Open seal */
+.gate-open {
+  position: absolute;
+  z-index: 15;
+
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: clamp(105px, 30vw, 125px);
+  aspect-ratio: 1 / 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 12px;
+  border-radius: 50%;
+
+  border: 1px solid rgba(255, 226, 177, 0.9);
+
+  background:
+    radial-gradient(circle at 35% 25%,
+      #f4dfb5 0%,
+      #d9b47c 48%,
+      #9e7049 100%);
+
+  color: #fff9e9;
+
+  box-shadow:
+    0 8px 28px rgba(48, 20, 12, 0.35),
+    inset 0 0 0 4px rgba(255, 239, 204, 0.18),
+    inset 0 0 0 6px rgba(255, 239, 204, 0.12);
+
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+.gate-open::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(255, 244, 218, 0.55);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.gate-open:active {
+  transform: translate(-50%, -50%) scale(0.96);
+}
+
+.gate-seal {
+  display: none;
+}
+
+.gate-open span:not(.gate-seal) {
+  font-size: clamp(10px, 3vw, 14px);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.gate-open svg {
+  display: none;
+}
+
+/* Hide extra text */
+.gate-bottom,
+.gate-open .gate-subtitle,
+.gate-open .gate-description {
+  display: none !important;
+}
+
+@media (max-width: 480px) {
+  .gate-open {
+    width: 145px;
+    gap: 8px;
+  }
+}
+.opening-caption {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: 8%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  color: #fff0dc;
+  font-size: 9px;
+  letter-spacing: .22em;
+  text-shadow: 0 2px 10px #321719;
+  animation: captionIn .8s ease both;
+}
+
+.opening-caption span {
+  color: #f1d09a;
+}
+@media (max-width: 600px) {
+  .gate-open {
+    width: 90px;
+    min-width: 95px;
+    aspect-ratio: 1 / 1;
+  }
+
+  .gate-open span:not(.gate-seal) {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
+@keyframes gateContentIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -44%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes captionIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes buttonBreathing {
+  0%, 100% {
+    box-shadow:
+      0 0 0 12px rgba(255, 225, 174, .08),
+      0 15px 55px rgba(35, 12, 15, .45);
+  }
+  50% {
+    box-shadow:
+      0 0 0 17px rgba(255, 225, 174, .12),
+      0 15px 65px rgba(35, 12, 15, .55);
+  }
+}
+
+/* =========================================
+   04. MUSIC BUTTON
+========================================= */
+
+.music-toggle {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 17px;
+  border: 1px solid rgba(181, 138, 76, .5);
+  border-radius: 50px;
+  background: rgba(255, 250, 243, .93);
+  color: var(--rose-dark);
+  box-shadow: 0 5px 20px rgba(80, 50, 40, .12);
+  backdrop-filter: blur(12px);
+  font-size: 10px;
+  letter-spacing: .08em;
+  transition: .3s ease;
+}
+
+.music-toggle:hover {
+  background: var(--rose-dark);
+  color: white;
+}
+
+/* =========================================
+   05. NAVIGATION
+========================================= */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  min-height: 76px;
+  padding: 12px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 250, 243, .95);
+  border-bottom: 1px solid rgba(181, 138, 76, .2);
+  backdrop-filter: blur(16px);
+}
+
+.brand-mark {
+  font-family: var(--display);
+  font-size: 29px;
+  color: var(--rose-dark);
+  letter-spacing: -.06em;
+}
+
+.brand-mark span {
+  color: var(--gold);
+  font-family: var(--script);
+  padding: 0 4px;
+}
+
+.topbar nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.topbar nav a {
+  color: var(--text);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transition: color .25s ease;
+}
+
+.topbar nav a:hover {
+  color: var(--gold);
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: var(--rose-dark);
+  padding: 7px;
+}
+
+/* =========================================
+   06. INVITATION CARD
+========================================= */
+
+.welcome {
+  background-size: 100% 100%;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+/* =================================
+   WALIMA INVITATION SECTION
+================================= */
+
+.welcome.section-shell {
+  width: 100%;
+  padding: 20px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+/* Main invitation card */
+
+.invitation-card {
+  width: 100%;
+  max-width: 620px;
+  min-height: 1050px;
+  margin: 0 auto;
+  padding: 105px 11% 65px;
+
+  background-image: url("/images/invitation-card-bg.png");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  text-align: center;
+  box-sizing: border-box;
+  position: relative;
+  color: #70483f;
+}
+
+/* Bismillah */
+
+.bismillah {
+  font-size: clamp(17px, 2.5vw, 23px);
+  line-height: 1.8;
+  margin: 0 0 22px;
+  color: #765247;
+}
+
+/* Together with their families */
+
+.card-eyebrow {
+  font-size: clamp(9px, 1.5vw, 12px);
+  letter-spacing: 3px;
+  font-weight: 600;
+  margin: 0 0 20px;
+  color: #8b6948;
+}
+
+/* Invitation intro */
+
+.card-intro {
+  max-width: 100%;
+  font-size: clamp(10px, 1.6vw, 13px);
+  line-height: 1.7;
+  letter-spacing: 2px;
+  margin: 0 0 12px;
+  color: #79574b;
+}
+
+/* Walima heading */
+
+.card-title {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(48px, 8vw, 76px);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 35px;
+  color: #784b4c;
+}
+
+/* Divider */
+
+.card-divider {
+  width: 75%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 0 0 35px;
+  color: #b69a5c;
+}
+
+.card-divider::before,
+.card-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #c6a96e;
+}
+
+.card-divider span {
+  font-size: 21px;
+}
+
+/* Couple names */
+
+.card-couple-names {
+  width: 100%;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(25px, 4.5vw, 36px);
+  font-weight: 500;
+  line-height: 1.35;
+  margin: 0 0 25px;
+  color: #70483f;
+  text-align: center;
+}
+
+.card-couple-names i {
+  display: block;
+  font-family: "Great Vibes", cursive;
+  font-size: 32px;
+  font-weight: 400;
+  font-style: normal;
+  color: #b49a5c;
+  margin: 8px 0;
+}
+
+/* Floral divider */
+
+.card-floral-divider {
+  width: 100%;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #b49a5c;
+  margin: 10px 0 22px;
+  white-space: nowrap;
+}
+
+/* Date */
+
+.card-date-label,
+.card-venue-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 600;
+  color: #8a694c;
+  margin: 0 0 12px;
+}
+
+.card-date {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(28px, 5vw, 39px);
+  font-weight: 600;
+  margin: 0 0 25px;
+  color: #70483f;
+  white-space: nowrap;
+}
+
+.card-date span {
+  font-size: 0.55em;
+  letter-spacing: 3px;
+  vertical-align: middle;
+  font-weight: 400;
+}
+
+/* Event timings */
+
+.card-event-times {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  margin: 0 0 18px;
+}
+
+.card-event-times > div {
+  min-width: 0;
+  padding: 8px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.card-event-times > div + div {
+  border-left: 1px solid rgba(151, 119, 78, 0.35);
+}
+
+.card-event-times span {
+  font-size: clamp(8px, 1.2vw, 10px);
+  letter-spacing: 1px;
+  color: #92785e;
+  white-space: nowrap;
+}
+
+.card-event-times strong {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(15px, 2.5vw, 22px);
+  font-weight: 600;
+  color: #70483f;
+  white-space: nowrap;
+}
+
+/* Venue */
+
+.card-venue-label {
+  margin-top: 5px;
+}
+
+.card-venue {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(27px, 4.5vw, 37px);
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0 0 8px;
+  color: #70483f;
+}
+
+.card-address {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(14px, 2vw, 18px);
+  margin: 0;
+  color: #896b59;
+}
+
+/* Save the date button */
+
+.card-save-button {
+  margin: 12px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  max-width: 250px;
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+
+  .welcome.section-shell {
+    padding: 8px 5px 5px;
+  }
+
+  .invitation-card {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+    padding: 19% 10% 12%;
+    background-size: 100% 100%;
+  }
+
+  .bismillah {
+    font-size: 17px;
+    margin-bottom: 17px;
+  }
+
+  .card-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .card-intro {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  .card-title {
+    font-size: 49px;
+    margin-bottom: 24px;
+  }
+
+  .card-divider {
+    width: 80%;
+    margin-bottom: 25px;
+  }
+
+  .card-couple-names {
+    font-size: clamp(23px, 6.2vw, 30px);
+    line-height: 1.25;
+    margin-bottom: 18px;
+  }
+
+  .card-couple-names i {
+    font-size: 27px;
+    margin: 5px 0;
+  }
+
+  .card-floral-divider {
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin: 8px 0 17px;
+  }
+
+  .card-date-label,
+  .card-venue-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 9px;
+  }
+
+  .card-date {
+    font-size: 29px;
+    margin-bottom: 17px;
+  }
+
+  .card-event-times {
+    margin-bottom: 12px;
+  }
+
+  .card-event-times > div {
+    padding: 7px 2px;
+    gap: 7px;
+  }
+
+  .card-event-times span {
+    font-size: 7px;
+    letter-spacing: 0.5px;
+  }
+
+  .card-event-times strong {
+    font-size: 16px;
+  }
+
+  .card-venue {
+    font-size: 28px;
+  }
+
+  .card-address {
+    font-size: 14px;
+  }
+
+  .card-save-button {
+    margin-top: 8px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   07. BUTTONS
+========================================= */
+
+.pill-button,
+.dark-pill {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 13px 25px;
+  border: 1px solid var(--gold);
+  border-radius: 50px;
+  background: transparent;
+  color: var(--rose-dark);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  transition: all .3s ease;
+}
+
+.pill-button:hover {
+  background: var(--rose-dark);
+  color: white;
+  border-color: var(--rose-dark);
+  transform: translateY(-2px);
+}
+
+.dark-pill {
+  background: var(--rose-dark);
+  border-color: var(--rose-dark);
+  color: white;
+  width: fit-content;
+  margin-top: 24px;
+}
+
+.dark-pill:hover {
+  background: var(--gold-dark);
+  border-color: var(--gold-dark);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   08. FAMILY MESSAGE
+========================================= */
+
+.message-section {
+  position: relative;
+  max-width: 100%;
+  padding: 110px 25px;
+  text-align: center;
+  background:
+    linear-gradient(rgba(255, 250, 243, .89), rgba(255, 250, 243, .91)),
+    url('/images/wedding-decorations.png') center / cover no-repeat;
+  border-top: 1px solid rgba(181, 138, 76, .15);
+  border-bottom: 1px solid rgba(181, 138, 76, .15);
+}
+
+.message-copy {
+  max-width: 650px;
+  margin: 30px auto;
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: clamp(20px, 3vw, 26px);
+  line-height: 1.8;
+}
+
+.floral-corner {
+  position: absolute;
+  color: var(--rose);
+  font-size: 50px;
+  opacity: .6;
+}
+
+.floral-a {
+  top: 20px;
+  left: 35px;
+}
+
+.floral-b {
+  bottom: 20px;
+  right: 35px;
+}
+
+.family-signoff {
+  font-family: var(--serif);
+  font-size: 25px;
+  color: var(--rose-dark);
+  margin: 22px 0 10px;
+}
+
+.family-signoff i {
+  color: var(--gold);
+  font-family: var(--script);
+  font-size: 32px;
+}
+
+/* =========================================
+   09. VERSE SECTION
+========================================= */
+
+.verse-section {
+  padding: 100px 25px;
+  text-align: center;
+  background: linear-gradient(135deg, #71474a, #51383b);
+  color: #fff4e7;
+}
+
+.verse-section .eyebrow {
+  color: var(--gold-light);
+}
+
+.verse-arabic {
+  max-width: 850px;
+  margin: 35px auto;
+  font-size: clamp(23px, 4vw, 37px);
+  line-height: 2.1;
+  color: #fff4e7;
+}
+
+.verse-translation {
+  max-width: 700px;
+  margin: 0 auto;
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.8;
+  font-style: italic;
+  color: #f0ded0;
+}
+
+.verse-source {
+  display: block;
+  margin-top: 30px;
+  font-size: 9px;
+  letter-spacing: .2em;
+  color: var(--gold-light);
+}
+
+/* =========================================
+   10. COUPLE SECTION
+========================================= */
+
+.couple-section {
+  background:
+    radial-gradient(ellipse at top, #f8e7e2, #fffaf3 65%);
+  text-align: center;
+}
+
+.couple-names {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(30px, 8vw, 100px);
+  margin: 60px auto;
+}
+
+.couple-names > div {
+  max-width: 280px;
+}
+
+.initial {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 22px;
+  border: 1px solid var(--gold);
+  outline: 1px solid rgba(181, 138, 76, .4);
+  outline-offset: 6px;
+  border-radius: 50%;
+  color: var(--rose-dark);
+  font-family: var(--script);
+  font-size: 65px;
+  background: rgba(255,255,255,.45);
+}
+
+.couple-names h3 {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 35px);
+  line-height: 1.25;
+  color: var(--rose-dark);
+  margin-bottom: 12px;
+}
+
+.couple-amp {
+  color: var(--gold);
+  font-family: var(--script);
+  font-size: 70px;
+}
+
+.image-reveal-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 27px;
+  border: 1px solid var(--gold);
+  border-radius: 50px;
+  color: var(--rose-dark);
+  background: rgba(255,255,255,.5);
+  font-size: 9px;
+  letter-spacing: .16em;
+  font-weight: 600;
+  transition: .3s ease;
+}
+
+.image-reveal-button:hover {
+  background: var(--rose-dark);
+  color: white;
+}
+
+.couple-photo-reveal {
+  max-width: 850px;
+  margin: 45px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  animation: revealIn .7s ease both;
+}
+
+@keyframes revealIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.couple-art {
+  margin: 0;
+  padding: 12px;
+  background: white;
+  border: 1px solid rgba(181, 138, 76, .35);
+  box-shadow: 0 12px 35px rgba(80, 50, 40, .1);
+}
+
+.couple-art img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.couple-art figcaption {
+  padding: 16px 5px 8px;
+  font-family: var(--serif);
+  color: var(--rose-dark);
+  font-size: 20px;
+}
+
+/* =========================================
+   11. SCRATCH CARD
+========================================= */
+
+.scratch-section {
+  text-align: center;
+  background: #f5e9e3;
+}
+
+.scratch-card {
+  position: relative;
+  width: min(100%, 360px);
+  height: 225px;
+  margin: 0 auto;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  overflow: hidden;
+  background: #fff8ec;
+  box-shadow: 0 15px 35px rgba(83, 49, 39, .15);
+}
+
+.scratch-under {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--rose-dark);
+  background:
+    radial-gradient(circle at center, #fffdf6, #f2e3cf);
+}
+
+.scratch-under .micro-label {
+  font-size: 9px;
+  letter-spacing: .2em;
+  color: var(--gold-dark);
+}
+
+.scratch-under strong {
+  font-family: var(--display);
+  font-size: 75px;
+  line-height: 1;
+  font-weight: 400;
+}
+
+.scratch-month {
+  font-size: 10px;
+  letter-spacing: .2em;
+}
+
+.scratch-time {
+  margin-top: 12px;
+  font-size: 9px;
+  letter-spacing: .15em;
+}
+
+.scratch-heart {
+  color: var(--gold);
+  font-size: 22px;
+  margin-top: 7px;
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.scratch-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border: 1px solid rgba(103, 76, 40, .3);
+  border-radius: 50px;
+  background: rgba(255, 250, 239, .88);
+  color: #755b3b;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.scratch-revealed-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--serif);
+  color: var(--rose-dark);
+  font-size: 16px;
+}
+
+/* =========================================
+   12. COUNTDOWN
+========================================= */
+
+.countdown-section {
+  padding: 110px 20px;
+  text-align: center;
+  background:
+    linear-gradient(rgba(88, 57, 60, .94), rgba(69, 45, 48, .96)),
+    url('/images/wedding-decorations.png') center / cover no-repeat;
+  color: white;
+}
+
+.countdown-section .eyebrow {
+  color: var(--gold-light);
+}
+
+.countdown-section h2 {
+  color: #fff4e8;
+  margin-bottom: 45px;
+}
+
+.countdown-grid {
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 35px);
+  flex-wrap: wrap;
+}
+
+.countdown-cell {
+  min-width: 110px;
+  padding: 22px 14px;
+  border: 1px solid rgba(226, 192, 137, .55);
+  background: rgba(255,255,255,.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.countdown-cell strong {
+  font-family: var(--display);
+  font-size: clamp(38px, 6vw, 55px);
+  line-height: 1;
+  font-weight: 400;
+  color: #f5dfb8;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-cell span {
+  font-size: 9px;
+  letter-spacing: .2em;
+  color: #e8cda9;
+  text-transform: uppercase;
+}
+
+.countdown-note {
+  margin-top: 32px;
+  font-family: var(--serif);
+  font-size: 17px;
+  color: #e7d4c1;
+  font-style: italic;
+}
+
+/* =========================================
+   13. EVENT SECTION
+========================================= */
+
+.event-section {
+  background: #fffaf3;
+}
+
+.event-layout {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.event-info {
+  padding: 15px 0;
+}
+
+.info-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 19px 0;
+  border-bottom: 1px solid rgba(181, 138, 76, .2);
+}
+
+.info-line > svg {
+  width: 21px;
+  height: 21px;
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.info-line > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.info-line strong {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+  color: var(--rose-dark);
+  line-height: 1.4;
+}
+
+.schedule {
+  margin-top: 35px;
+}
+
+.schedule > .eyebrow {
+  display: block;
+  margin-bottom: 20px;
+}
+
+.schedule-row {
+  display: grid;
+  grid-template-columns: 95px 12px 1fr;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 0;
+}
+
+.schedule-row time {
+  font-size: 10px;
+  color: var(--gold-dark);
+  letter-spacing: .05em;
+}
+
+.schedule-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  outline: 4px solid rgba(181, 138, 76, .12);
+}
+
+.schedule-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.schedule-row strong {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--rose-dark);
+}
+
+.schedule-row small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* =========================================
+   14. CALENDAR PANEL
+========================================= */
+
+.calendar-panel {
+  padding: 35px 25px;
+  background: #f7ebe3;
+  border: 1px solid rgba(181, 138, 76, .4);
+  outline: 1px solid rgba(181, 138, 76, .25);
+  outline-offset: 6px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(80, 50, 40, .07);
+}
+
+.calendar-month {
+  font-family: var(--display);
+  font-size: 27px;
+  color: var(--rose-dark);
+  margin-bottom: 25px;
+}
+
+.calendar-month b {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px 3px;
+}
+
+.calendar-grid span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--text);
+}
+
+.calendar-grid .weekday {
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--gold-dark);
+}
+
+.calendar-grid .empty {
+  pointer-events: none;
+}
+
+.calendar-grid .selected {
+  border-radius: 50%;
+  background: var(--rose-dark);
+  color: white;
+  box-shadow: 0 0 0 4px rgba(181, 138, 76, .2);
+}
+
+.calendar-foot {
+  padding-top: 20px;
+  margin-top: 20px;
+  border-top: 1px solid rgba(181, 138, 76, .3);
+  font-size: 9px;
+  letter-spacing: .14em;
+  color: var(--gold-dark);
+}
+
+.calendar-save {
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 17px;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--rose-dark);
+  font-size: 9px;
+  letter-spacing: .08em;
+  transition: .3s ease;
+}
+
+.calendar-save:hover {
+  background: var(--rose-dark);
+  color: white;
+}
+
+/* =========================================
+   15. VENUE SECTION
+========================================= */
+
+.venue-section {
+  position: relative;
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 25px;
+  overflow: hidden;
+  background: #6e4948;
+}
+
+.venue-image {
+  position: absolute;
+  inset: 0;
+  opacity: .35;
+}
+
+.venue-image:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(65, 39, 42, .65),
+    rgba(65, 39, 42, .35)
+  );
+}
+
+.venue-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.venue-card {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 520px);
+  padding: 60px 35px;
+  background: rgba(255, 250, 243, .96);
+  border: 1px solid var(--gold);
+  outline: 1px solid rgba(229, 201, 145, .65);
+  outline-offset: 8px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(30, 15, 15, .25);
+}
+
+.venue-card h2 {
+  margin: 13px 0 15px;
+}
+
+.venue-pin {
+  width: 24px;
+  height: 24px;
+  color: var(--gold);
+  margin: 25px auto 0;
+}
+
+.venue-card > p {
+  font-family: var(--serif);
+  font-size: 25px;
+  color: var(--rose-dark);
+  margin-top: 15px;
+}
+
+.venue-address {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.venue-card .dark-pill {
+  margin: 25px auto 0;
+}
+
+/* =========================================
+   16. RSVP SECTION
+========================================= */
+
+.rsvp-section {
+  background:
+    radial-gradient(ellipse at center, #f7e7df, #fffaf3);
+  text-align: center;
+}
+
+.rsvp-frame {
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 75px 35px;
+  border: 1px solid rgba(181, 138, 76, .55);
+  outline: 1px solid rgba(181, 138, 76, .2);
+  outline-offset: 8px;
+  background: rgba(255, 255, 255, .28);
+}
+
+.rsvp-frame h2 {
+  font-family: var(--display);
+  font-size: clamp(31px, 5vw, 48px);
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--rose-dark);
+}
+
+.rsvp-frame > p {
+  max-width: 500px;
+  margin: 22px auto;
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.closing-dua {
+  max-width: 650px;
+  margin: 40px auto 15px;
+  font-size: clamp(20px, 4vw, 30px);
+  line-height: 2;
+  color: var(--rose-dark);
+}
+
+.dua-translation {
+  font-family: var(--serif);
+  font-size: 17px !important;
+  font-style: italic;
+}
+
+.closing-label {
+  display: block;
+  margin-top: 35px;
+  font-size: 8px;
+}
+
+/* =========================================
+   17. FOOTER
+========================================= */
+
+footer {
+  padding: 55px 20px;
+  text-align: center;
+  background: #573d40;
+  color: #f6e7d6;
+}
+
+.footer-monogram {
+  display: block;
+  font-family: var(--display);
+  font-size: 39px;
+  color: #f2d8ae;
+}
+
+.footer-monogram i {
+  font-family: var(--script);
+  font-size: 34px;
+  color: var(--gold-light);
+}
+
+footer p {
+  margin-top: 15px;
+  font-size: 8px;
+  letter-spacing: .22em;
+  color: #e2c8b2;
+}
+
+footer button {
+  margin-top: 25px;
+  padding: 10px 18px;
+  border: 1px solid rgba(226, 192, 137, .5);
+  border-radius: 30px;
+  background: transparent;
+  color: #f2d8ae;
+  font-size: 9px;
+  letter-spacing: .12em;
+  transition: .3s ease;
+}
+
+footer button:hover {
+  background: #f2d8ae;
+  color: #573d40;
+}
+
+/* =========================================
+   18. TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+  .topbar {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .topbar nav {
+    gap: 16px;
+  }
+
+  .topbar nav a {
+    font-size: 8px;
+  }
+
+  .event-layout {
+    grid-template-columns: 1fr;
+    gap: 50px;
+    max-width: 650px;
+  }
+
+  .calendar-panel {
+    max-width: 440px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+}
+
+/* =========================================
+   19. MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+  html {
+    scroll-padding-top: 65px;
+  }
+
+  .section-shell {
+    padding: 75px 17px;
+  }
+
+  /* Opening */
+
+  .gate-content {
+    width: 92%;
+  }
+
+  .gate-top-ornament {
+    font-size: 27px;
+    margin-bottom: 18px;
+  }
+
+  .gate-subtitle {
+    font-size: 7px;
+    letter-spacing: .19em;
+    margin-bottom: 25px;
+  }
+
+  .luxury-open-button {
+    width: 170px;
+    height: 170px;
+  }
+
+  .open-button-icon {
+    font-size: 33px;
+  }
+
+  .open-button-text {
+    font-size: 15px;
+  }
+
+  .open-button-small {
+    font-size: 6px;
+  }
+
+  .gate-touch-note {
+    font-size: 7px;
+    margin-top: 30px;
+  }
+
+  .opening-caption {
+    font-size: 7px;
+    letter-spacing: .13em;
+    bottom: 7%;
+  }
+
+  /* Navigation */
+
+  .topbar {
+    min-height: 65px;
+    padding: 10px 18px;
+  }
+
+  .brand-mark {
+    font-size: 26px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .topbar nav {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 22px 20px;
+    background: rgba(255, 250, 243, .98);
+    border-bottom: 1px solid rgba(181, 138, 76, .25);
+    box-shadow: 0 15px 25px rgba(70, 45, 35, .08);
+  }
+
+  .topbar nav.nav-open {
+    display: flex;
+  }
+
+  .topbar nav a {
+    padding: 15px 5px;
+    border-bottom: 1px solid rgba(181, 138, 76, .15);
+    font-size: 10px;
+  }
+
+  /* Music */
+
+  .music-toggle {
+    right: 12px;
+    bottom: 12px;
+    padding: 10px 13px;
+    font-size: 9px;
+  }
+
+  /* Typography */
+
+  .section-heading {
+    margin-bottom: 38px;
+  }
+
+  .section-heading h2,
+  .countdown-section h2,
+  .venue-card h2 {
+    font-size: 39px;
+  }
+
+  .section-intro {
+    font-size: 17px;
+  }
+
+  .eyebrow {
+    font-size: 8px;
+  }
+
+  /* Invitation */
+
+  .welcome {
+    padding: 28px 10px 55px;
+  }
+
+  .invitation-card {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 1 / 2;
+    padding: 11% 9% 10%;
+  }
+
+  .card-top-flourish {
+    font-size: 19px;
+    margin-bottom: 3%;
+  }
+
+  .invitation-card .bismillah {
+    font-size: clamp(12px, 3.5vw, 16px);
+    margin-bottom: 4%;
+  }
+
+  .card-eyebrow,
+  .card-date-label,
+  .card-venue-label {
+    font-size: clamp(6px, 1.8vw, 8px);
+  }
+
+  .card-intro {
+    font-size: clamp(9px, 2.7vw, 13px);
+    margin-top: 5%;
+  }
+
+  .card-title {
+    font-size: clamp(62px, 16vw, 85px);
+    margin: 2% 0;
+  }
+
+  .card-divider {
+    margin: 2% auto;
+  }
+
+  .card-couple-names {
+    font-size: clamp(21px, 5.5vw, 30px);
+    margin: 3% 0;
+  }
+
+  .card-couple-names i {
+    font-size: 28px;
+  }
+
+  .card-invitation-text {
+    font-size: clamp(12px, 3.2vw, 16px);
+    line-height: 1.35;
+    margin: 2% auto;
+  }
+
+  .card-floral-divider {
+    font-size: 9px;
+    margin: 2% auto;
+  }
+
+  .card-date {
+    font-size: clamp(28px, 8vw, 36px);
+  }
+
+  .card-date span {
+    font-size: 12px;
+  }
+
+  .card-event-times {
+    gap: 2px;
+    margin: 3% 0 1%;
+  }
+
+  .card-event-times > div {
+    padding: 7px 2px;
+    gap: 5px;
+  }
+
+  .card-event-times span {
+    font-size: clamp(5px, 1.5vw, 7px);
+  }
+
+  .card-event-times strong {
+    font-size: clamp(13px, 4vw, 17px);
+  }
+
+  .card-venue {
+    font-size: clamp(21px, 6vw, 27px);
+  }
+
+  .card-address {
+    font-size: clamp(11px, 3vw, 14px);
+    margin: 2px 0 5px;
+  }
+
+  .card-host {
+    font-size: 11px;
+    margin-top: 2%;
+  }
+
+  .card-host strong {
+    font-size: 17px;
+  }
+
+  .card-bottom-ornament {
+    font-size: 19px;
+    margin-top: 2%;
+  }
+
+  .card-save-button {
+    margin-top: 22px;
+  }
+
+  /* Message */
+
+  .message-section {
+    padding: 80px 24px;
+  }
+
+  .message-copy {
+    font-size: 21px;
+    line-height: 1.65;
+  }
+
+  .floral-corner {
+    font-size: 32px;
+  }
+
+  .floral-a {
+    left: 13px;
+    top: 10px;
+  }
+
+  .floral-b {
+    right: 13px;
+    bottom: 10px;
+  }
+
+  /* Verse */
+
+  .verse-section {
+    padding: 75px 22px;
+  }
+
+  .verse-arabic {
+    font-size: 23px;
+    line-height: 2;
+  }
+
+  .verse-translation {
+    font-size: 17px;
+  }
+
+  /* Couple */
+
+  .couple-names {
+    gap: 17px;
+    margin: 40px auto;
+  }
+
+  .initial {
+    width: 70px;
+    height: 70px;
+    font-size: 47px;
+    margin-bottom: 17px;
+  }
+
+  .couple-names h3 {
+    font-size: 22px;
+  }
+
+  .couple-names .eyebrow {
+    font-size: 7px;
+    letter-spacing: .12em;
+  }
+
+  .couple-amp {
+    font-size: 45px;
+  }
+
+  .image-reveal-button {
+    max-width: 100%;
+    padding: 14px 17px;
+    font-size: 8px;
+    letter-spacing: .1em;
+  }
+
+  .couple-photo-reveal {
+    grid-template-columns: 1fr;
+    max-width: 390px;
+    gap: 20px;
+  }
+
+  /* Scratch */
+
+  .scratch-card {
+    max-width: 330px;
+    height: 215px;
+  }
+
+  /* Countdown */
+
+  .countdown-section {
+    padding: 85px 15px;
+  }
+
+  .countdown-section h2 {
+    font-size: 34px;
+    margin-bottom: 35px;
+  }
+
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .countdown-cell {
+    min-width: 0;
+    padding: 20px 8px;
+  }
+
+  .countdown-cell strong {
+    font-size: 43px;
+  }
+
+  .countdown-cell span {
+    font-size: 8px;
+  }
+
+  .countdown-note {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* Event */
+
+  .event-layout {
+    gap: 40px;
+  }
+
+  .info-line {
+    gap: 14px;
+    padding: 16px 0;
+  }
+
+  .info-line strong {
+    font-size: 18px;
+  }
+
+  .schedule-row {
+    grid-template-columns: 75px 10px 1fr;
+    gap: 10px;
+  }
+
+  .schedule-row time {
+    font-size: 9px;
+  }
+
+  .schedule-row strong {
+    font-size: 18px;
+  }
+
+  .dark-pill {
+    min-height: 46px;
+    padding: 12px 18px;
+    font-size: 8px;
+  }
+
+  /* Calendar */
+
+  .calendar-panel {
+    padding: 28px 17px;
+  }
+
+  .calendar-month {
+    font-size: 24px;
+  }
+
+  .calendar-grid {
+    gap: 5px 2px;
+  }
+
+  .calendar-grid span {
+    font-size: 15px;
+  }
+
+  /* Venue */
+
+  .venue-section {
+    min-height: 500px;
+    padding: 65px 20px;
+  }
+
+  .venue-card {
+    padding: 45px 22px;
+  }
+
+  .venue-card > p {
+    font-size: 22px;
+  }
+
+  .venue-address {
+    font-size: 15px;
+  }
+
+  /* RSVP */
+
+  .rsvp-frame {
+    padding: 55px 20px;
+  }
+
+  .rsvp-frame h2 {
+    font-size: 33px;
+  }
+
+  .rsvp-frame > p {
+    font-size: 17px;
+  }
+
+  .closing-dua {
+    font-size: 22px;
+  }
+
+  .dua-translation {
+    font-size: 15px !important;
+  }
+
+  .closing-label {
+    font-size: 7px;
+    letter-spacing: .13em;
+  }
+
+  /* Footer */
+
+  footer {
+    padding: 45px 15px;
+  }
+
+}
+
+/* =========================================
+   20. SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+  .invitation-card {
+    padding-left: 8%;
+    padding-right: 8%;
+  }
+
+  .card-invitation-text {
+    font-size: 11px;
+  }
+
+  .card-event-times strong {
+    font-size: 12px;
+  }
+
+  .card-venue {
+    font-size: 20px;
+  }
+
+  .card-host strong {
+    font-size: 15px;
+  }
+
+  .couple-names {
+    gap: 10px;
+  }
+
+  .couple-names h3 {
+    font-size: 19px;
+  }
+
+  .couple-amp {
+    font-size: 38px;
+  }
+
+  .luxury-open-button {
+    width: 155px;
+    height: 155px;
+  }
+
+  .gate-touch-note {
+    font-size: 6px;
+  }
+
+}
+
+/* =========================================
+   21. ACCESSIBILITY & MOTION
+========================================= */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+@media (max-width: 600px) {
+
+  /* Remove horizontal overflow */
+  html,
+  body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Invitation card */
+  .welcome {
+    width: 100%;
+    min-height: 100svh;
+    padding: 38px 24px 45px;
+    margin: 0;
+    box-sizing: border-box;
+
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+  }
+
+  .welcome-ornament {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .top-ornament {
+    margin-bottom: 15px;
+  }
+
+  .arabic.bismillah {
+    font-size: 17px;
+    margin: 10px 0 18px;
+  }
+
+  .welcome .eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    line-height: 1.7;
+    margin: 10px 0;
+  }
+
+  .welcome h1 {
+    font-size: clamp(42px, 12vw, 58px);
+    line-height: 1.1;
+    margin: 12px 0 20px;
+  }
+
+  .welcome-sub {
+    font-size: 12px;
+    line-height: 1.7;
+    padding: 0 5px;
+    margin: 12px 0;
+  }
+
+  .welcome-date {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 15px 0;
+  }
+
+  .welcome-art {
+    width: 75%;
+    max-width: 230px;
+    margin: 15px auto;
+  }
+
+  .welcome-art img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* Names */
+  .welcome h2 {
+    font-size: clamp(23px, 7vw, 30px);
+    line-height: 1.5;
+    padding: 0 5px;
+  }
+
+  .thin-divider {
+    margin: 15px auto;
+  }
+
+  /* Music button */
+  .music-button {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    top: auto;
+    z-index: 100;
+    font-size: 11px;
+    padding: 10px 14px;
+  }
+}
+@media (max-width: 600px) {
+  .countdown-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 25px auto !important;
+  }
+
+  .countdown-item {
+    min-width: 0 !important;
+    width: 100% !important;
+    min-height: 95px !important;
+    padding: 10px 2px !important;
+    box-sizing: border-box;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center;
+    justify-content: center;
+    gap: 5px !important;
+  }
+
+  .countdown-item strong {
+    font-size: clamp(20px, 6vw, 29px) !important;
+    line-height: 1.2;
+  }
+
+  .countdown-item span {
+    font-size: 8px !important;
+    letter-spacing: 1px !important;
+  }
+}
+
+
+/* =========================================
+   OUR STORY — ALWAYS VISIBLE COUPLE PORTRAIT
+   Blush rose, ivory and antique gold theme
+========================================= */
+.couple-section {
+  background: radial-gradient(ellipse at top, #f8e7e2 0%, #fffaf6 68%);
+  text-align: center;
+}
+
+.our-story-portrait {
+  width: min(440px, 88vw);
+  margin: 35px auto 28px;
+  padding: 10px;
+  background: #fffaf5;
+  border: 1px solid var(--gold);
+  outline: 1px solid rgba(181, 138, 76, .38);
+  outline-offset: 5px;
+  box-shadow: 0 18px 45px rgba(80, 50, 40, .12);
+}
+
+.our-story-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.our-story-names {
+  text-align: center;
+  margin: 28px auto 0;
+}
+
+.our-story-names h3 {
+  margin: 0;
+  color: var(--rose-dark);
+  font-family: var(--script);
+  font-size: clamp(38px, 6vw, 58px);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.our-story-amp {
+  display: block;
+  margin: 3px 0;
+  color: var(--gold);
+  font-family: var(--script);
+  font-size: 44px;
+  line-height: 1;
+}
+
+.our-story-names .ornament-line {
+  margin: 20px auto 14px;
+}
+
+.our-story-names .eyebrow {
+  letter-spacing: .22em;
+}
+
+@media (max-width: 600px) {
+  .our-story-portrait {
+    width: min(90vw, 390px);
+    margin: 25px auto 24px;
+    padding: 7px;
+  }
+
+  .our-story-names h3 {
+    font-size: clamp(34px, 8.5vw, 46px);
+  }
+}
+
+
+/* =========================================
+   WALIMA INVITATION — FIRST SECTION AFTER CURTAIN
+========================================= */
+
+.invitation-artwork-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 34px 18px 58px;
+  background: var(--ivory);
+}
+
+.invitation-artwork {
+  width: min(100%, 520px);
+  height: auto;
+  object-fit: contain;
+  border-radius: 2px;
+  box-shadow: 0 18px 48px rgba(86, 59, 60, .13);
+}
+
+@media (max-width: 600px) {
+  .invitation-artwork-section {
+    padding: 18px 10px 38px;
+  }
+
+  .invitation-artwork {
+    width: 100%;
+    box-shadow: 0 10px 28px rgba(86, 59, 60, .10);
+  }
+}
+
+
+/* =========================================
+   WALIMA BRAND PALETTE — GLOBAL APPLICATION
+   Champagne Cream · Dusty Rose · Vintage Rose
+   Antique Gold · Deep Burgundy · Ivory White
+   Curtain opening/video styling intentionally untouched.
+========================================= */
+
+body {
+  background: var(--champagne-cream);
+  color: var(--deep-burgundy);
+}
+
+::selection {
+  background: var(--dusty-rose);
+  color: var(--ivory-white);
+}
+
+/* Main page sections */
+.message-section,
+.scratch-section,
+.event-section {
+  background-color: var(--ivory-white);
+}
+
+.couple-section,
+.countdown-section,
+.rsvp-section {
+  background: var(--champagne-cream);
+}
+
+.verse-section {
+  background: linear-gradient(135deg, #FCE9D6 0%, #FFF9F1 55%, #F7DCD5 100%);
+  border-color: rgba(198, 154, 80, .35);
+}
+
+.venue-section {
+  background: #F2D9CB;
+}
+
+/* Headings and body copy */
+h1, h2, h3,
+.section-heading h2,
+.countdown-section h2,
+.venue-card h2,
+.rsvp-frame h2,
+.message-copy,
+.verse-translation,
+.info-line strong,
+.schedule-row strong {
+  color: var(--deep-burgundy);
+}
+
+.eyebrow,
+.card-eyebrow,
+.card-date-label,
+.card-venue-label,
+.verse-source,
+.countdown-cell span,
+.schedule-row small {
+  color: var(--antique-gold);
+}
+
+.section-heading h2 i,
+.countdown-section h2 i,
+.venue-card h2 i,
+.rsvp-frame h2 i,
+.our-story-amp,
+.ornament-line {
+  color: var(--antique-gold);
+}
+
+/* Buttons and interactive accents */
+.pill-button,
+.dark-pill,
+.calendar-grid .selected b {
+  background: linear-gradient(135deg, var(--vintage-rose), var(--deep-burgundy));
+  color: var(--ivory-white);
+}
+
+button:hover,
+.pill-button:hover,
+.dark-pill:hover {
+  border-color: var(--antique-gold);
+}
+
+/* Borders, cards and ornaments */
+.invitation-artwork-section {
+  background: var(--champagne-cream);
+}
+
+.our-story-portrait,
+.scratch-card,
+.calendar-panel,
+.venue-card,
+.rsvp-frame {
+  background-color: var(--ivory-white);
+  border-color: var(--antique-gold);
+}
+
+.countdown-cell,
+.schedule {
+  background: var(--ivory-white);
+  border-color: rgba(198, 154, 80, .55);
+}
+
+.schedule-dot {
+  background: var(--dusty-rose);
+  box-shadow: 0 0 0 4px rgba(217, 130, 145, .18);
+}
+
+.initial {
+  border-color: var(--antique-gold);
+  color: var(--vintage-rose);
+}
+
+.couple-names h3,
+.our-story-names h3,
+.family-signoff {
+  color: var(--deep-burgundy);
+}
+
+.floral-corner {
+  color: rgba(217, 130, 145, .32);
+}
+
+footer {
+  background: linear-gradient(135deg, var(--deep-burgundy), #542F35);
+  color: var(--ivory-white);
+}
+
+footer .footer-monogram i,
+footer button {
+  color: var(--antique-gold);
+}
+
+@media (max-width: 600px) {
+  .invitation-artwork-section {
+    background: var(--champagne-cream);
+  }
+}
+
+/* =========================================
+   WALIMA PALETTE — CONTRAST & VISIBILITY FIX
+   Keeps the existing layout and curtain opening unchanged.
+========================================= */
+
+/* Quranic verse: dark, readable text on the light champagne background */
+.verse-section {
+  background: linear-gradient(135deg, #FCE9D6 0%, #FFF9F1 58%, #F7E1DA 100%) !important;
+  color: #713D42 !important;
+  border-color: rgba(198, 154, 80, .45) !important;
+}
+
+.verse-section .eyebrow {
+  color: #A94F62 !important;
+  opacity: 1 !important;
+}
+
+.verse-arabic {
+  color: #713D42 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+.verse-translation {
+  color: #713D42 !important;
+  opacity: 1 !important;
+}
+
+.verse-source {
+  color: #A94F62 !important;
+  opacity: 1 !important;
+}
+
+/* Countdown: strong contrast for numbers, labels and supporting note */
+.countdown-section {
+  background: linear-gradient(135deg, #FCE9D6 0%, #F8E2D4 100%) !important;
+  color: #713D42 !important;
+}
+
+.countdown-section .eyebrow {
+  color: #A94F62 !important;
+  opacity: 1 !important;
+}
+
+.countdown-section h2 {
+  color: #713D42 !important;
+}
+
+.countdown-section h2 i {
+  color: #A94F62 !important;
+}
+
+.countdown-cell {
+  background: #FFF9F1 !important;
+  border: 1px solid #C69A50 !important;
+  box-shadow: 0 8px 22px rgba(113, 61, 66, .07);
+}
+
+.countdown-cell strong,
+.countdown-item strong {
+  color: #713D42 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+.countdown-cell span,
+.countdown-item span {
+  color: #A94F62 !important;
+  opacity: 1 !important;
+}
+
+.countdown-note {
+  color: #713D42 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+/* Improve small labels and supporting copy across light sections */
+.message-section .eyebrow,
+.couple-section .eyebrow,
+.event-section .eyebrow,
+.venue-section .eyebrow,
+.rsvp-section .eyebrow {
+  color: #A94F62 !important;
+  opacity: 1 !important;
+}
+
+.message-copy,
+.verse-translation,
+.art-caption,
+.countdown-note,
+.venue-address,
+.rsvp-frame > p {
+  color: #713D42 !important;
+  opacity: 1 !important;
+}
+
+/* Gold remains for decorative details, not small essential text */
+.ornament-line,
+.thin-divider,
+.info-line,
+.venue-pin {
+  color: #A77B38;
+}
+
+@media (max-width: 600px) {
+  .verse-section {
+    padding: 68px 18px !important;
+  }
+
+  .verse-arabic {
+    margin: 24px auto !important;
+    font-size: clamp(23px, 6vw, 30px) !important;
+    line-height: 1.8 !important;
+  }
+
+  .verse-translation {
+    font-size: 17px !important;
+    line-height: 1.75 !important;
+  }
+
+  .verse-source {
+    margin-top: 22px !important;
+    font-size: 10px !important;
+  }
+
+  .countdown-section {
+    padding: 72px 14px !important;
+  }
+
+  .countdown-section h2 {
+    margin-bottom: 30px !important;
+    font-size: clamp(30px, 8vw, 38px) !important;
+  }
+
+  .countdown-grid {
+    gap: 7px !important;
+  }
+
+  .countdown-cell,
+  .countdown-item {
+    min-height: 100px !important;
+    padding: 12px 3px !important;
+  }
+
+  .countdown-cell strong,
+  .countdown-item strong {
+    font-size: clamp(24px, 7vw, 34px) !important;
+  }
+
+  .countdown-cell span,
+  .countdown-item span {
+    font-size: 8px !important;
+    letter-spacing: .12em !important;
+  }
+
+  .countdown-note {
+    margin-top: 24px !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+  }
+}
+
+
+
+/* =========================================================
+   CINEMATIC MOTION PASS — WALIMA WEBSITE
+   Existing curtain opening remains untouched.
+========================================================= */
+
+/* Animated invitation video replaces the static invitation artwork */
+.invitation-artwork.invitation-video {
+  display: block;
+  width: min(100%, 520px);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background: #fce9d6;
+  border: 1px solid rgba(198, 154, 80, .55);
+  box-shadow: 0 20px 55px rgba(113, 61, 66, .18);
+}
+
+/* Venue: show more of the couple image on the left, move the card right */
+.venue-section {
+  justify-content: flex-end !important;
+  min-height: 650px;
+  padding: 75px clamp(24px, 5vw, 78px) !important;
+  background: #e9c8b9 !important;
+  isolation: isolate;
+}
+
+.venue-image {
+  inset: 0 !important;
+  opacity: 1 !important;
+  z-index: 0;
+}
+
+.venue-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transform: scale(1.015);
+  animation: venue-image-drift 22s ease-in-out infinite alternate;
+}
+
+.venue-image::after {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(75, 39, 43, .04) 0%,
+      rgba(75, 39, 43, .10) 38%,
+      rgba(252, 233, 214, .48) 62%,
+      rgba(252, 233, 214, .72) 100%
+    ) !important;
+}
+
+.venue-card {
+  width: min(37%, 450px) !important;
+  max-width: 450px;
+  margin: 0 1.5% 0 0 !important;
+  padding: clamp(30px, 3.5vw, 44px) clamp(20px, 2.4vw, 30px) !important;
+  background: rgba(255, 249, 241, .97) !important;
+  border: 1px solid var(--antique-gold) !important;
+  outline: 1px solid rgba(198, 154, 80, .55);
+  outline-offset: 7px;
+  box-shadow: 0 22px 65px rgba(75, 39, 43, .20) !important;
+  animation: venue-card-arrive 900ms cubic-bezier(.2,.75,.25,1) both;
+}
+
+.venue-card .eyebrow {
+  color: var(--vintage-rose) !important;
+  line-height: 1.8;
+}
+
+.venue-card h2,
+.venue-card > p {
+  color: var(--deep-burgundy) !important;
+}
+
+.venue-address {
+  color: #79575a !important;
+}
+
+.venue-pin {
+  color: var(--antique-gold) !important;
+  animation: pin-pulse 2.8s ease-in-out infinite;
+}
+
+.venue-card .dark-pill {
+  background: linear-gradient(135deg, var(--dusty-rose), var(--vintage-rose)) !important;
+  color: var(--ivory-white) !important;
+  box-shadow: 0 8px 22px rgba(169, 79, 98, .22);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.venue-card .dark-pill:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 28px rgba(169, 79, 98, .30);
+}
+
+/* Whole-page section reveals */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 900ms ease,
+    transform 900ms cubic-bezier(.2,.7,.25,1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating flower and sparkle layer */
+.ambient-petals {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+}
+
+.ambient-petals span {
+  position: absolute;
+  bottom: -12vh;
+  left: var(--petal-left, 12%);
+  color: rgba(217, 130, 145, .52);
+  font-family: Georgia, serif;
+  font-size: var(--petal-size, 20px);
+  text-shadow: 0 2px 10px rgba(198, 154, 80, .18);
+  opacity: 0;
+  animation: petal-float var(--petal-duration, 18s) linear infinite;
+  animation-delay: var(--petal-delay, 0s);
+}
+
+.ambient-petals span:nth-child(1) {
+  --petal-left: 8%;
+  --petal-size: 22px;
+  --petal-duration: 21s;
+  --petal-delay: -4s;
+}
+
+.ambient-petals span:nth-child(2) {
+  --petal-left: 27%;
+  --petal-size: 16px;
+  --petal-duration: 25s;
+  --petal-delay: -13s;
+}
+
+.ambient-petals span:nth-child(3) {
+  --petal-left: 48%;
+  --petal-size: 14px;
+  --petal-duration: 19s;
+  --petal-delay: -8s;
+  color: rgba(198, 154, 80, .6);
+}
+
+.ambient-petals span:nth-child(4) {
+  --petal-left: 68%;
+  --petal-size: 21px;
+  --petal-duration: 24s;
+  --petal-delay: -17s;
+}
+
+.ambient-petals span:nth-child(5) {
+  --petal-left: 87%;
+  --petal-size: 17px;
+  --petal-duration: 22s;
+  --petal-delay: -10s;
+}
+
+.ambient-petals span:nth-child(6) {
+  --petal-left: 96%;
+  --petal-size: 13px;
+  --petal-duration: 27s;
+  --petal-delay: -20s;
+  color: rgba(198, 154, 80, .55);
+}
+
+@keyframes petal-float {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% { opacity: .62; }
+  48% { transform: translate3d(-34px, -55vh, 0) rotate(150deg); }
+  85% { opacity: .42; }
+  100% {
+    transform: translate3d(30px, -115vh, 0) rotate(330deg);
+    opacity: 0;
+  }
+}
+
+/* Gentle floral ornaments and section details */
+.floral-corner {
+  animation: floral-sway 7s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.floral-b {
+  animation-delay: -3.5s;
+}
+
+.ornament-line span,
+.our-story-amp {
+  display: inline-block;
+  animation: ornament-glow 4s ease-in-out infinite;
+}
+
+.our-story-portrait,
+.scratch-card,
+.calendar-panel,
+.rsvp-frame {
+  transition: box-shadow .45s ease, transform .45s ease;
+}
+
+.our-story-portrait:hover,
+.scratch-card:hover,
+.calendar-panel:hover,
+.rsvp-frame:hover {
+  box-shadow: 0 22px 55px rgba(113, 61, 66, .15);
+}
+
+.pill-button,
+.dark-pill,
+.music-toggle,
+.gate-open {
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    background-color .3s ease;
+}
+
+.pill-button:hover,
+.dark-pill:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes floral-sway {
+  0%, 100% { transform: rotate(-2deg) translateY(0); }
+  50% { transform: rotate(2deg) translateY(-5px); }
+}
+
+@keyframes ornament-glow {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(198,154,80,0)); }
+  50% { filter: drop-shadow(0 0 7px rgba(198,154,80,.55)); }
+}
+
+@keyframes venue-image-drift {
+  from { transform: scale(1.015) translateX(0); }
+  to { transform: scale(1.07) translateX(1.2%); }
+}
+
+@keyframes venue-card-arrive {
+  from { opacity: 0; transform: translateX(35px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pin-pulse {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.08); }
+}
+
+/* Mobile: keep the portrait visible behind the venue panel */
+@media (max-width: 700px) {
+  .invitation-artwork.invitation-video {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .venue-section {
+    min-height: 700px;
+    justify-content: center !important;
+    padding: 55px 18px !important;
+  }
+
+  .venue-image {
+    inset: 0 !important;
+  }
+
+  .venue-image img {
+    object-position: center center;
+  }
+
+  .venue-image::after {
+    background: rgba(252, 233, 214, .42) !important;
+  }
+
+  .venue-card {
+    width: min(90%, 430px) !important;
+    max-width: 430px;
+    margin: 0 auto !important;
+    padding: 34px 20px !important;
+    background: rgba(255, 249, 241, .94) !important;
+  }
+
+  .ambient-petals span {
+    font-size: 14px;
+  }
+}
+
+/* Respect reduced-motion preferences and avoid motion overload */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .ambient-petals,
+  .floral-corner,
+  .ornament-line span,
+  .our-story-amp,
+  .venue-image img,
+  .venue-pin,
+  .venue-card {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* =========================================
+   VENUE SECTION — COMPACT GLASS CARD
+   Final overrides
+========================================= */
+
+.venue-section {
+  justify-content: flex-end;
+  padding: 64px clamp(24px, 7vw, 110px);
+  min-height: 570px;
+  background: var(--champagne, #FCE9D6);
+}
+
+.venue-image {
+  inset: 0;
+  opacity: 1;
+  overflow: hidden;
+}
+
+.venue-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transform: scale(1.015);
+}
+
+/* A soft warm veil blends the illustration into the section */
+.venue-image::after {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(252, 233, 214, 0.06) 0%,
+      rgba(252, 233, 214, 0.12) 48%,
+      rgba(113, 61, 66, 0.12) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(252, 233, 214, 0.12),
+      rgba(255, 249, 241, 0.08)
+    );
+}
+
+.venue-card {
+  width: min(39%, 430px);
+  min-width: 330px;
+  margin-left: auto;
+  margin-right: 1%;
+  padding: 38px 30px 40px;
+  background: rgba(255, 249, 241, 0.66);
+  -webkit-backdrop-filter: blur(13px) saturate(118%);
+  backdrop-filter: blur(13px) saturate(118%);
+  border: 1px solid rgba(198, 154, 80, 0.72);
+  outline: 1px solid rgba(255, 249, 241, 0.36);
+  outline-offset: 6px;
+  box-shadow:
+    0 18px 48px rgba(71, 42, 43, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.58);
+}
+
+.venue-card .eyebrow {
+  color: #8f4d5c;
+  font-size: 9px;
+  letter-spacing: 0.19em;
+  line-height: 1.8;
+}
+
+.venue-pin {
+  margin-top: 15px;
+}
+
+.venue-card h2 {
+  margin: 8px 0 10px;
+  font-size: clamp(34px, 4vw, 48px);
+}
+
+.venue-card > p {
+  margin-top: 10px;
+  font-size: clamp(19px, 2.1vw, 24px);
+}
+
+.venue-address {
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.venue-card .dark-pill {
+  margin-top: 20px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .venue-section {
+    padding: 55px 5%;
+  }
+
+  .venue-card {
+    width: 44%;
+    min-width: 300px;
+    padding: 34px 24px;
+  }
+}
+
+/* Mobile: keep the card readable and centred */
+@media (max-width: 600px) {
+  .venue-section {
+    min-height: 560px;
+    justify-content: center;
+    padding: 42px 18px;
+  }
+
+  .venue-image img {
+    object-position: center center;
+  }
+
+  .venue-image::after {
+    background: rgba(252, 233, 214, 0.20);
+  }
+
+  .venue-card {
+    width: min(88%, 390px);
+    min-width: 0;
+    margin: 0 auto;
+    padding: 34px 20px 36px;
+    background: rgba(255, 249, 241, 0.74);
+    -webkit-backdrop-filter: blur(11px) saturate(115%);
+    backdrop-filter: blur(11px) saturate(115%);
+  }
+
+  .venue-card h2 {
+    font-size: clamp(34px, 10vw, 43px);
+  }
+
+  .venue-card > p {
+    font-size: 21px;
+  }
+
+  .venue-address {
+    font-size: 14px;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px))) {
+  .venue-card {
+    background: rgba(255, 249, 241, 0.88);
+  }
+}
+
+/* =========================================
+   FINAL VENUE CARD FIX — KEEP COUPLE'S FACES CLEAR
+   Smaller card, positioned low on the right
+========================================= */
+.venue-section {
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: flex-end !important;
+  min-height: 720px !important;
+  padding: 40px clamp(22px, 5vw, 76px) 54px !important;
+  overflow: hidden;
+}
+
+.venue-image {
+  position: absolute !important;
+  inset: 0 !important;
+  opacity: 1 !important;
+}
+
+.venue-image img {
+  object-fit: cover !important;
+  object-position: center 28% !important;
+}
+
+.venue-image::after {
+  background: linear-gradient(
+    90deg,
+    rgba(252, 233, 214, 0.02) 0%,
+    rgba(252, 233, 214, 0.04) 55%,
+    rgba(252, 233, 214, 0.18) 100%
+  ) !important;
+}
+
+.venue-card {
+  width: clamp(250px, 31vw, 370px) !important;
+  min-width: 0 !important;
+  max-width: 370px !important;
+  margin: 0 1% 0 auto !important;
+  padding: 25px 22px 27px !important;
+  background: rgba(255, 249, 241, 0.70) !important;
+  -webkit-backdrop-filter: blur(15px) saturate(125%) !important;
+  backdrop-filter: blur(15px) saturate(125%) !important;
+  border: 1px solid rgba(198, 154, 80, 0.68) !important;
+  outline: 1px solid rgba(255, 249, 241, 0.40) !important;
+  outline-offset: 5px !important;
+  box-shadow: 0 14px 42px rgba(71, 42, 43, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62) !important;
+}
+
+.venue-card .eyebrow {
+  font-size: 8px !important;
+  letter-spacing: 0.14em !important;
+  line-height: 1.6 !important;
+}
+
+.venue-pin {
+  width: 19px !important;
+  height: 19px !important;
+  margin-top: 10px !important;
+}
+
+.venue-card h2 {
+  font-size: clamp(31px, 3vw, 39px) !important;
+  margin: 5px 0 8px !important;
+}
+
+.venue-card > p {
+  font-size: clamp(17px, 1.65vw, 20px) !important;
+  margin-top: 7px !important;
+}
+
+.venue-address {
+  font-size: 13px !important;
+  margin-top: 5px !important;
+}
+
+.venue-card .dark-pill {
+  margin-top: 15px !important;
+  padding: 13px 21px !important;
+  font-size: 10px !important;
+}
+
+@media (max-width: 900px) {
+  .venue-section {
+    min-height: 650px !important;
+    padding: 34px 28px 42px !important;
+  }
+
+  .venue-card {
+    width: clamp(245px, 39vw, 330px) !important;
+    max-width: 330px !important;
+    padding: 23px 19px 25px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .venue-section {
+    min-height: 680px !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    padding: 35px 16px 38px !important;
+  }
+
+  .venue-image img {
+    object-position: center top !important;
+  }
+
+  .venue-image::after {
+    background: linear-gradient(
+      180deg,
+      rgba(252, 233, 214, 0.00) 0%,
+      rgba(252, 233, 214, 0.05) 48%,
+      rgba(252, 233, 214, 0.20) 100%
+    ) !important;
+  }
+
+  .venue-card {
+    width: min(86%, 340px) !important;
+    min-width: 0 !important;
+    max-width: 340px !important;
+    margin: 0 auto !important;
+    padding: 25px 19px 27px !important;
+    background: rgba(255, 249, 241, 0.76) !important;
+    -webkit-backdrop-filter: blur(13px) saturate(120%) !important;
+    backdrop-filter: blur(13px) saturate(120%) !important;
+  }
+
+  .venue-card h2 {
+    font-size: clamp(32px, 9vw, 39px) !important;
+  }
+}
