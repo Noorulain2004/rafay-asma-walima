@@ -406,28 +406,89 @@ function App() {
           <main>
 
             {/* =================================
-                WALIMA INVITATION — FIRST SECTION
+                WALIMA INVITATION — TEXT OVER ANIMATED BACKGROUND
             ================================= */}
 
             <section
-              className="invitation-artwork-section"
+              className="invitation-artwork-section invitation-stage"
               id="invitation"
               aria-label="Walima invitation"
             >
-              <video
-                className="invitation-artwork invitation-video"
-                src="/video/invitation.mp4"
-                poster="/images/invitation-card-bg.png"
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="auto"
-                disablePictureInPicture
-                controlsList="nodownload noplaybackrate noremoteplayback"
-                tabIndex={-1}
-                aria-label="Animated Walima invitation for Syed Abdul Rafay Rehan and Asma Hammami"
+              <img
+                className="invitation-backdrop-image"
+                src="/images/invitation-card-bg.png"
+                alt=""
+                aria-hidden="true"
               />
+
+              <div className="invitation-stage-overlay" aria-hidden="true">
+                <span className="invitation-sparkle sparkle-one">✦</span>
+                <span className="invitation-sparkle sparkle-two">✧</span>
+                <span className="invitation-sparkle sparkle-three">✦</span>
+                <span className="invitation-sparkle sparkle-four">✧</span>
+                <span className="invitation-sparkle sparkle-five">✦</span>
+                <span className="invitation-sparkle sparkle-six">✧</span>
+                <span className="invitation-petal petal-one">❀</span>
+                <span className="invitation-petal petal-two">✿</span>
+                <span className="invitation-petal petal-three">❀</span>
+              </div>
+
+              <div className="invitation-content">
+                <p className="invitation-bismillah invitation-text-item">
+                  بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                </p>
+                <p className="invitation-eyebrow invitation-text-item">
+                  TOGETHER WITH THEIR FAMILIES
+                </p>
+                <div className="invitation-rule invitation-text-item"><span>✧</span></div>
+                <p className="invitation-request invitation-text-item">
+                  REQUEST THE PLEASURE OF YOUR COMPANY AT THE
+                </p>
+                <h1 className="invitation-walima invitation-text-item">Walima</h1>
+                <div className="invitation-names invitation-text-item">
+                  <span>Syed Abdul Rafay Rehan</span>
+                  <i>&</i>
+                  <span>Asma Hammami</span>
+                </div>
+
+                
+                <div className="invitation-rule invitation-text-item"><span>❀</span></div>
+
+                <div className="invite-details">
+                  <p className="invite-day invitation-text-item">SATURDAY</p>
+
+                  <div className="invite-date invitation-text-item">
+                    <strong>02</strong>
+                    <span>JANUARY</span>
+                    <strong>2027</strong>
+                  </div>
+
+                  <div className="invite-timings invitation-text-item">
+                    <div className="invite-time-item">
+                      <span>GUEST GATHERING</span>
+                      <strong>8:00 PM</strong>
+                    </div>
+                    <div className="invite-time-item">
+                      <span>DINNER</span>
+                      <strong>9:30 PM</strong>
+                    </div>
+                    <div className="invite-time-item">
+                      <span>QAWWALI</span>
+                      <strong>10:30 PM</strong>
+                    </div>
+                  </div>
+
+                  <div className="invite-venue-divider invitation-text-item">
+                    <span>✧</span>
+                  </div>
+                  <p className="invite-venue-label invitation-text-item">VENUE</p>
+                  <h2 className="invite-venue-title invitation-text-item">Coral Farm House</h2>
+                  <p className="invite-venue-address invitation-text-item">
+                    Memon Goth · Karachi
+                  </p>
+                  <div className="invitation-bottom-ornament invitation-text-item">❧ ✧ ❧</div>
+                </div>
+              </div>
             </section>
 
             {/* =================================
