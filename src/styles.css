@@ -1549,6 +1549,7 @@ h3 {
 
 .venue-card {
   position: relative;
+  top: 20px;
   z-index: 2;
   width: min(100%, 520px);
   padding: 60px 35px;
@@ -2837,6 +2838,36 @@ footer button {
   box-shadow: 0 20px 55px rgba(113, 61, 66, .18);
 }
 
+/* One-time cinematic card reveal after the curtain animation finishes. */
+.invitation-artwork-section {
+  overflow: hidden;
+}
+
+.invitation-artwork.invitation-video {
+  transform-origin: center center;
+  backface-visibility: hidden;
+  animation: invitation-card-zoom-out 1900ms cubic-bezier(.18,.72,.22,1) both;
+  will-change: transform, opacity, filter;
+}
+
+@keyframes invitation-card-zoom-out {
+  0% {
+    opacity: 0;
+    transform: scale(1.16);
+    filter: blur(5px);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(.985);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
 /* Venue: show more of the couple image on the left, move the card right */
 .venue-section {
   justify-content: flex-end !important;
@@ -2856,8 +2887,10 @@ footer button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
-  transform: scale(1.015);
+  object-position: 50% 50%;
+  object-position: center;
+  transform: scale(1.02);
+  transform-origin: center center;
   animation: venue-image-drift 22s ease-in-out infinite alternate;
 }
 
@@ -2916,21 +2949,7 @@ footer button {
   box-shadow: 0 13px 28px rgba(169, 79, 98, .30);
 }
 
-/* Whole-page section reveals */
-.scroll-reveal {
-  opacity: 0;
-  transform: translateY(34px);
-  transition:
-    opacity 900ms ease,
-    transform 900ms cubic-bezier(.2,.7,.25,1);
-  transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
-}
-
-.scroll-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+/* No scroll-triggered section animations: the page remains naturally scrollable. */
 
 /* Floating flower and sparkle layer */
 .ambient-petals {
@@ -3069,8 +3088,8 @@ footer button {
 }
 
 @keyframes venue-image-drift {
-  from { transform: scale(1.015) translateX(0); }
-  to { transform: scale(1.07) translateX(1.2%); }
+  from { transform: scale(1.02); }
+  to { transform: scale(1.055); }
 }
 
 @keyframes venue-card-arrive {
@@ -3102,6 +3121,7 @@ footer button {
 
   .venue-image img {
     object-position: center center;
+    transform-origin: center center;
   }
 
   .venue-image::after {
@@ -3123,12 +3143,7 @@ footer button {
 
 /* Respect reduced-motion preferences and avoid motion overload */
 @media (prefers-reduced-motion: reduce) {
-  .scroll-reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
+  .invitation-artwork.invitation-video,
   .ambient-petals,
   .floral-corner,
   .ornament-line span,
@@ -3144,285 +3159,5 @@ footer button {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
-  }
-}
-
-
-/* =========================================
-   VENUE SECTION — COMPACT GLASS CARD
-   Final overrides
-========================================= */
-
-.venue-section {
-  justify-content: flex-end;
-  padding: 64px clamp(24px, 7vw, 110px);
-  min-height: 570px;
-  background: var(--champagne, #FCE9D6);
-}
-
-.venue-image {
-  inset: 0;
-  opacity: 1;
-  overflow: hidden;
-}
-
-.venue-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  transform: scale(1.015);
-}
-
-/* A soft warm veil blends the illustration into the section */
-.venue-image::after {
-  background:
-    linear-gradient(
-      90deg,
-      rgba(252, 233, 214, 0.06) 0%,
-      rgba(252, 233, 214, 0.12) 48%,
-      rgba(113, 61, 66, 0.12) 100%
-    ),
-    linear-gradient(
-      0deg,
-      rgba(252, 233, 214, 0.12),
-      rgba(255, 249, 241, 0.08)
-    );
-}
-
-.venue-card {
-  width: min(39%, 430px);
-  min-width: 330px;
-  margin-left: auto;
-  margin-right: 1%;
-  padding: 38px 30px 40px;
-  background: rgba(255, 249, 241, 0.66);
-  -webkit-backdrop-filter: blur(13px) saturate(118%);
-  backdrop-filter: blur(13px) saturate(118%);
-  border: 1px solid rgba(198, 154, 80, 0.72);
-  outline: 1px solid rgba(255, 249, 241, 0.36);
-  outline-offset: 6px;
-  box-shadow:
-    0 18px 48px rgba(71, 42, 43, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.58);
-}
-
-.venue-card .eyebrow {
-  color: #8f4d5c;
-  font-size: 9px;
-  letter-spacing: 0.19em;
-  line-height: 1.8;
-}
-
-.venue-pin {
-  margin-top: 15px;
-}
-
-.venue-card h2 {
-  margin: 8px 0 10px;
-  font-size: clamp(34px, 4vw, 48px);
-}
-
-.venue-card > p {
-  margin-top: 10px;
-  font-size: clamp(19px, 2.1vw, 24px);
-}
-
-.venue-address {
-  margin-top: 6px;
-  font-size: 15px;
-}
-
-.venue-card .dark-pill {
-  margin-top: 20px;
-}
-
-/* Tablet */
-@media (max-width: 900px) {
-  .venue-section {
-    padding: 55px 5%;
-  }
-
-  .venue-card {
-    width: 44%;
-    min-width: 300px;
-    padding: 34px 24px;
-  }
-}
-
-/* Mobile: keep the card readable and centred */
-@media (max-width: 600px) {
-  .venue-section {
-    min-height: 560px;
-    justify-content: center;
-    padding: 42px 18px;
-  }
-
-  .venue-image img {
-    object-position: center center;
-  }
-
-  .venue-image::after {
-    background: rgba(252, 233, 214, 0.20);
-  }
-
-  .venue-card {
-    width: min(88%, 390px);
-    min-width: 0;
-    margin: 0 auto;
-    padding: 34px 20px 36px;
-    background: rgba(255, 249, 241, 0.74);
-    -webkit-backdrop-filter: blur(11px) saturate(115%);
-    backdrop-filter: blur(11px) saturate(115%);
-  }
-
-  .venue-card h2 {
-    font-size: clamp(34px, 10vw, 43px);
-  }
-
-  .venue-card > p {
-    font-size: 21px;
-  }
-
-  .venue-address {
-    font-size: 14px;
-  }
-}
-
-@supports not ((backdrop-filter: blur(1px))) {
-  .venue-card {
-    background: rgba(255, 249, 241, 0.88);
-  }
-}
-
-/* =========================================
-   FINAL VENUE CARD FIX — KEEP COUPLE'S FACES CLEAR
-   Smaller card, positioned low on the right
-========================================= */
-.venue-section {
-  display: flex !important;
-  align-items: flex-end !important;
-  justify-content: flex-end !important;
-  min-height: 720px !important;
-  padding: 40px clamp(22px, 5vw, 76px) 54px !important;
-  overflow: hidden;
-}
-
-.venue-image {
-  position: absolute !important;
-  inset: 0 !important;
-  opacity: 1 !important;
-}
-
-.venue-image img {
-  object-fit: cover !important;
-  object-position: center 28% !important;
-}
-
-.venue-image::after {
-  background: linear-gradient(
-    90deg,
-    rgba(252, 233, 214, 0.02) 0%,
-    rgba(252, 233, 214, 0.04) 55%,
-    rgba(252, 233, 214, 0.18) 100%
-  ) !important;
-}
-
-.venue-card {
-  width: clamp(250px, 31vw, 370px) !important;
-  min-width: 0 !important;
-  max-width: 370px !important;
-  margin: 0 1% 0 auto !important;
-  padding: 25px 22px 27px !important;
-  background: rgba(255, 249, 241, 0.70) !important;
-  -webkit-backdrop-filter: blur(15px) saturate(125%) !important;
-  backdrop-filter: blur(15px) saturate(125%) !important;
-  border: 1px solid rgba(198, 154, 80, 0.68) !important;
-  outline: 1px solid rgba(255, 249, 241, 0.40) !important;
-  outline-offset: 5px !important;
-  box-shadow: 0 14px 42px rgba(71, 42, 43, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.62) !important;
-}
-
-.venue-card .eyebrow {
-  font-size: 8px !important;
-  letter-spacing: 0.14em !important;
-  line-height: 1.6 !important;
-}
-
-.venue-pin {
-  width: 19px !important;
-  height: 19px !important;
-  margin-top: 10px !important;
-}
-
-.venue-card h2 {
-  font-size: clamp(31px, 3vw, 39px) !important;
-  margin: 5px 0 8px !important;
-}
-
-.venue-card > p {
-  font-size: clamp(17px, 1.65vw, 20px) !important;
-  margin-top: 7px !important;
-}
-
-.venue-address {
-  font-size: 13px !important;
-  margin-top: 5px !important;
-}
-
-.venue-card .dark-pill {
-  margin-top: 15px !important;
-  padding: 13px 21px !important;
-  font-size: 10px !important;
-}
-
-@media (max-width: 900px) {
-  .venue-section {
-    min-height: 650px !important;
-    padding: 34px 28px 42px !important;
-  }
-
-  .venue-card {
-    width: clamp(245px, 39vw, 330px) !important;
-    max-width: 330px !important;
-    padding: 23px 19px 25px !important;
-  }
-}
-
-@media (max-width: 600px) {
-  .venue-section {
-    min-height: 680px !important;
-    align-items: flex-end !important;
-    justify-content: center !important;
-    padding: 35px 16px 38px !important;
-  }
-
-  .venue-image img {
-    object-position: center top !important;
-  }
-
-  .venue-image::after {
-    background: linear-gradient(
-      180deg,
-      rgba(252, 233, 214, 0.00) 0%,
-      rgba(252, 233, 214, 0.05) 48%,
-      rgba(252, 233, 214, 0.20) 100%
-    ) !important;
-  }
-
-  .venue-card {
-    width: min(86%, 340px) !important;
-    min-width: 0 !important;
-    max-width: 340px !important;
-    margin: 0 auto !important;
-    padding: 25px 19px 27px !important;
-    background: rgba(255, 249, 241, 0.76) !important;
-    -webkit-backdrop-filter: blur(13px) saturate(120%) !important;
-    backdrop-filter: blur(13px) saturate(120%) !important;
-  }
-
-  .venue-card h2 {
-    font-size: clamp(32px, 9vw, 39px) !important;
   }
 }

@@ -248,40 +248,7 @@ function App() {
 
   const countdown = useCountdown();
 
-  /* REVEAL WEBSITE SECTIONS AS THEY ENTER THE VIEWPORT */
-  useEffect(() => {
-    if (!opened) return;
-
-    const sections = document.querySelectorAll(
-      'main > section, main > footer'
-    );
-
-    sections.forEach((section, index) => {
-      section.classList.add('scroll-reveal');
-      section.style.setProperty('--reveal-delay', `${Math.min(index % 3, 2) * 90}ms`);
-    });
-
-    if (!('IntersectionObserver' in window)) {
-      sections.forEach((section) => section.classList.add('is-visible'));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -45px 0px' }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-
-    return () => observer.disconnect();
-  }, [opened]);
+  /* Sections stay naturally scrollable; no scroll-triggered reveal animations. */
 
   /* OPEN INVITATION */
 
@@ -452,8 +419,8 @@ function App() {
                 src="/video/invitation.mp4"
                 poster="/images/invitation-card-bg.png"
                 autoPlay
-                muted
                 loop
+                muted
                 playsInline
                 preload="auto"
                 disablePictureInPicture
